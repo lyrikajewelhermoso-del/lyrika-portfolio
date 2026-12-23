@@ -5,7 +5,7 @@ All your content lives in the `src/data/` folder, so you can update the site wit
 
 ## 1. Requirements
 
-Install **Node.js (version 18 or newer)** from <https://nodejs.org> (choose the LTS version).
+Install **Node.js 22.12 or later** from <https://nodejs.org> (choose an LTS version). Vite also supports Node.js 20 starting at 20.19.
 Check it worked by running `node -v` in a terminal.
 
 ## 2. Install and run locally
