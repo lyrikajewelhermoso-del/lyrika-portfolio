@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import Editable from '../ui/Editable'
 import ImageFrame from '../ui/ImageFrame'
 import Button from '../ui/Button'
@@ -7,6 +7,7 @@ export default function CertificateCard({ certificate }) {
   const { title, issuer, date, image, images = [], link } = certificate
   const slides = images.length ? images : image ? [image] : [null]
   const [activeSlide, setActiveSlide] = useState(0)
+  const touchStartX = useRef(null)
 
   const showPrevious = () => {
     setActiveSlide((current) => (current - 1 + slides.length) % slides.length)
@@ -16,9 +17,27 @@ export default function CertificateCard({ certificate }) {
     setActiveSlide((current) => (current + 1) % slides.length)
   }
 
+  const onTouchStart = (e) => {
+    if (slides.length <= 1) return
+    touchStartX.current = e.touches[0].clientX
+  }
+
+  const onTouchEnd = (e) => {
+    if (slides.length <= 1 || touchStartX.current === null) return
+    const delta = e.changedTouches[0].clientX - touchStartX.current
+    touchStartX.current = null
+    if (Math.abs(delta) < 40) return
+    if (delta < 0) showNext()
+    else showPrevious()
+  }
+
   return (
     <article className="accent-card group flex h-full flex-col overflow-hidden rounded-2xl border border-line/80 bg-surface shadow-xs transition-all duration-300 hover:-translate-y-1.5 hover:border-peri-300 hover:shadow-lift">
-      <div className="relative aspect-[4/3] overflow-hidden bg-peri-50">
+      <div
+        onTouchStart={onTouchStart}
+        onTouchEnd={onTouchEnd}
+        className="relative aspect-[4/3] overflow-hidden bg-peri-50"
+      >
         <ImageFrame
           src={slides[activeSlide]}
           alt={`${title} — Session ${activeSlide + 1}`}

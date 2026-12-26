@@ -9,43 +9,75 @@ import Icon from '../components/ui/Icon'
 import ImageFrame from '../components/ui/ImageFrame'
 import PixelAccent from '../components/ui/PixelAccent'
 
-function TimelineList({ title, items, tone = 'purple' }) {
+function TimelineItem({ item, tone, isLast }) {
   const iconTone =
     tone === 'blue'
       ? 'bg-sky-50 text-sky-accent ring-sky-200/80'
       : 'bg-peri-100/90 text-brand ring-peri-200/70'
 
+  const lineTone = tone === 'blue' ? 'bg-sky-200/80' : 'bg-peri-200/80'
+
+  return (
+    <li className="relative flex items-start gap-3.5 pb-5 last:pb-0">
+      {/* Vertical timeline connector */}
+      {!isLast && (
+        <span
+          aria-hidden="true"
+          className={`absolute left-5 top-11 bottom-0 w-px -translate-x-1/2 ${lineTone}`}
+        />
+      )}
+
+      <span
+        className={`relative z-10 mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl ring-1 ring-inset ${iconTone}`}
+      >
+        <Icon name={item.icon} className="h-[18px] w-[18px]" />
+      </span>
+
+      <div className="min-w-0 flex-1 pt-0.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-semibold leading-snug text-ink">
+            <Editable value={item.primary} />
+          </p>
+          {item.dates && (
+            <Badge tone={tone === 'blue' ? 'sky' : 'blue'}>{item.dates}</Badge>
+          )}
+        </div>
+
+        {item.secondary && (
+          <p className="mt-0.5 text-sm text-body/90">
+            <Editable value={item.secondary} />
+          </p>
+        )}
+
+        {item.honors?.length > 0 && (
+          <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Academic honors">
+            {item.honors.map((honor) => (
+              <li key={honor}>
+                <Badge>{honor}</Badge>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </li>
+  )
+}
+
+function TimelineList({ title, items, tone = 'purple' }) {
   return (
     <div>
-      <h3 className="mb-4 text-lg font-semibold">{title}</h3>
-      <ol className="relative space-y-4">
-        {items.map((item) => (
-          <li key={item.key} className="relative flex items-start gap-3.5">
-            <span
-              className={`relative z-10 mt-0.5 grid h-10 w-10 shrink-0 place-items-center rounded-xl ring-1 ring-inset ${iconTone}`}
-            >
-              <Icon name={item.icon} className="h-[18px] w-[18px]" />
-            </span>
-            <div className="min-w-0 pt-0.5">
-              <p className="font-semibold text-ink">
-                <Editable value={item.primary} />
-              </p>
-              {item.secondary && (
-                <p className="mt-0.5 text-sm text-body/90">
-                  <Editable value={item.secondary} />
-                </p>
-              )}
-              {item.honors?.length > 0 && (
-                <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Academic honors">
-                  {item.honors.map((honor) => (
-                    <li key={honor}>
-                      <Badge>{honor}</Badge>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </li>
+      <h3 className="mb-4 flex items-center gap-2 text-lg font-semibold text-ink">
+        <PixelAccent variant="inline" />
+        <span>{title}</span>
+      </h3>
+      <ol className="relative">
+        {items.map((item, idx) => (
+          <TimelineItem
+            key={item.key}
+            item={item}
+            tone={tone}
+            isLast={idx === items.length - 1}
+          />
         ))}
       </ol>
     </div>
@@ -59,23 +91,27 @@ export default function About() {
     key: e.school,
     icon: 'GraduationCap',
     primary: e.school,
-    secondary: [e.program, e.years].filter(Boolean).join(' · '),
+    secondary: e.program,
+    dates: e.years,
     honors: e.honors,
   }))
 
   const hasProfessionalExp = experience.length > 0
   const experienceItems = experience.map((x) => ({
-    key: x.title,
+    key: x.id ?? x.title,
     icon: 'Briefcase',
     primary: x.title,
-    secondary: [x.organization, x.dates].filter(Boolean).join(' · '),
+    secondary: x.organization,
+    dates: x.dates,
+    summary: x.summary,
+    highlights: x.highlights,
   }))
 
   return (
     <Section id="about" eyebrow="Who I am" title="About Me" tinted>
       {/* Balanced two-column intro + portrait */}
-      <div className="mx-auto grid max-w-5xl items-center gap-8 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-12 lg:grid-cols-[17rem_minmax(0,1fr)]">
-        <Reveal className="relative mx-auto w-52 sm:w-56 md:w-full">
+      <div className="mx-auto grid max-w-5xl items-center gap-7 md:grid-cols-[15rem_minmax(0,1fr)] md:gap-12 lg:grid-cols-[17rem_minmax(0,1fr)]">
+        <Reveal className="relative mx-auto w-44 sm:w-56 md:w-full">
           <div className="group relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-3xl bg-gradient-to-b from-peri-100 via-sky-50 to-peri-100 p-1.5 shadow-soft ring-1 ring-peri-200/80 transition duration-500 hover:shadow-lift">
             <div className="h-full w-full overflow-hidden rounded-t-full rounded-b-[1.25rem]">
               <ImageFrame
@@ -91,14 +127,14 @@ export default function About() {
         </Reveal>
 
         <Reveal delay={100} className="min-w-0 text-center md:text-left">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-accent">
             {profile.degree}
           </p>
-          <h3 className="mt-2 text-3xl font-bold leading-tight text-ink sm:text-4xl">
+          <h3 className="mt-2 text-2xl font-bold leading-tight text-ink sm:text-4xl">
             {profile.name.split(' ').slice(0, -1).join(' ')}{' '}
             <span className="text-brand">{profile.name.split(' ').slice(-1)}</span>
           </h3>
-          <div className="mt-4 space-y-3 text-base leading-relaxed text-body/95">
+          <div className="mt-4 space-y-3 text-sm leading-relaxed text-body/95 sm:text-base">
             {about.bio.map((p, i) => (
               <p key={i}>
                 <Editable value={p} />
@@ -142,14 +178,16 @@ export default function About() {
         })}
       </ul>
 
-      {/* Education card */}
+      {/* Experience & Education Timeline */}
       <Reveal
-        className={`mx-auto mt-8 grid w-full max-w-5xl gap-7 rounded-3xl border border-line/80 bg-surface/90 p-6 shadow-soft backdrop-blur-sm sm:p-7 ${
-          hasProfessionalExp ? 'sm:grid-cols-2 sm:gap-10' : ''
+        className={`mx-auto mt-8 grid w-full max-w-5xl gap-7 rounded-3xl border border-line/80 bg-surface/90 p-5 shadow-soft backdrop-blur-sm sm:p-7 ${
+          hasProfessionalExp ? 'md:grid-cols-2 md:gap-10' : ''
         }`}
       >
+        {hasProfessionalExp && (
+          <TimelineList title="Experience" items={experienceItems} tone="blue" />
+        )}
         <TimelineList title="Education" items={educationItems} tone="purple" />
-        {hasProfessionalExp && <TimelineList title="Experience" items={experienceItems} tone="blue" />}
       </Reveal>
     </Section>
   )

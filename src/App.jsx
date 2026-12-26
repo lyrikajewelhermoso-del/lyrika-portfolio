@@ -1,6 +1,10 @@
+import { useEffect, useState } from 'react'
 import Navbar, { navItems } from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import ScrollProgress from './components/ui/ScrollProgress'
+import BackToTop from './components/ui/BackToTop'
+import CustomCursor from './components/ui/CustomCursor'
+import NotFound from './components/NotFound'
 import useScrollSpy from './hooks/useScrollSpy'
 import useTheme from './hooks/useTheme'
 import Hero from './sections/Hero'
@@ -10,10 +14,38 @@ import CreativeWorks from './sections/CreativeWorks'
 import Contact from './sections/Contact'
 
 const ids = navItems.map((n) => n.id)
+const noSections = []
+
+function isHomePath(pathname) {
+  return pathname === '/' || pathname === '' || pathname === '/index.html'
+}
 
 export default function App() {
-  const active = useScrollSpy(ids)
   const { theme, toggle } = useTheme()
+  const [pathname, setPathname] = useState(() => window.location.pathname)
+  const active = useScrollSpy(isHomePath(pathname) ? ids : noSections)
+
+  useEffect(() => {
+    const onPopState = () => setPathname(window.location.pathname)
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  const goHome = () => {
+    window.history.pushState({}, '', '/')
+    setPathname('/')
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }
+
+  if (!isHomePath(pathname)) {
+    return (
+      <>
+        <CustomCursor />
+        <NotFound onGoHome={goHome} />
+      </>
+    )
+  }
+
   return (
     <>
       <a
@@ -22,6 +54,7 @@ export default function App() {
       >
         Skip to content
       </a>
+      <CustomCursor />
       <ScrollProgress />
       <Navbar active={active} theme={theme} onToggleTheme={toggle} />
       <main id="main">
@@ -32,6 +65,7 @@ export default function App() {
         <Contact />
       </main>
       <Footer />
+      <BackToTop />
     </>
   )
 }

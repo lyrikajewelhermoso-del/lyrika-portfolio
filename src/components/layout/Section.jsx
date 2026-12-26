@@ -11,15 +11,15 @@ export default function Section({ id, eyebrow, title, intro, tinted = false, chi
       aria-labelledby={`${id}-title`}
       className={`scroll-mt-[var(--header-h)] ${tinted ? 'bg-ice' : 'bg-surface'}`}
     >
-      <div className="mx-auto w-full max-w-6xl px-5 py-14 sm:px-8 sm:py-20">
-        <Reveal className="mx-auto mb-8 max-w-2xl text-center sm:mb-10">
+      <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:px-8 sm:py-20">
+        <Reveal className="mx-auto mb-7 max-w-2xl text-center sm:mb-10">
           {eyebrow && (
             <p className="mb-2.5 inline-flex items-center gap-2 rounded-full bg-peri-50 px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-accent ring-1 ring-inset ring-peri-200/70">
               <PixelAccent variant="inline" />
               {eyebrow}
             </p>
           )}
-          <h2 id={`${id}-title`} className="text-3xl font-bold tracking-tight sm:text-4xl">
+          <h2 id={`${id}-title`} className="text-[clamp(1.75rem,4.5vw,2.25rem)] font-bold tracking-tight">
             {title}
           </h2>
           <span

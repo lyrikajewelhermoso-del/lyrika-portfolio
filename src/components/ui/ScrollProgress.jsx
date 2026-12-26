@@ -21,8 +21,11 @@ export default function ScrollProgress() {
   }, [])
 
   return (
-    <div className="fixed inset-x-0 top-0 z-50 h-[3px]" aria-hidden="true">
-      <div ref={bar} className="h-full origin-left scale-x-0 bg-gradient-to-r from-peri-300 to-brand" />
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[3px] bg-peri-100/40" aria-hidden="true">
+      <div
+        ref={bar}
+        className="h-full origin-left scale-x-0 bg-gradient-to-r from-sky-accent via-accent to-brand transition-transform duration-75 ease-out"
+      />
     </div>
   )
 }

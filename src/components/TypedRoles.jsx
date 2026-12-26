@@ -30,9 +30,9 @@ export default function TypedRoles({ roles }) {
   const tail = space < 0 ? '' : text.slice(space)
 
   return (
-    <p className="inline-flex min-h-[2.25rem] items-center justify-center rounded-full border border-sky-200/70 bg-sky-50/70 px-4 py-1 text-base font-medium shadow-xs backdrop-blur-sm sm:text-lg">
+    <p className="inline-flex min-h-[2.25rem] max-w-full items-center justify-center rounded-full border border-sky-200/70 bg-sky-50/75 px-3.5 py-1 text-sm font-medium shadow-xs backdrop-blur-sm sm:px-4 sm:text-lg">
       <span className="sr-only">{roles.join(', ')}</span>
-      <span aria-hidden="true" className="inline-flex items-center">
+      <span aria-hidden="true" className="inline-flex flex-wrap items-center justify-center">
         <span className="text-sky-accent">{head}</span>
         <span className="whitespace-pre text-brand">{tail}</span>
         {!reduce && (

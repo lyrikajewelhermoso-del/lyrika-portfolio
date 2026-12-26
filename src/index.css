@@ -34,6 +34,7 @@
   --animate-float: float 5.5s ease-in-out infinite;
   --animate-float-slow: float 7.5s ease-in-out infinite reverse;
   --animate-blink: blink 1s steps(1) infinite;
+  --animate-shimmer: shimmer 1.6s ease-in-out infinite;
 
   @keyframes rise {
     from { opacity: 0; transform: translateY(20px); }
@@ -49,6 +50,10 @@
   }
   @keyframes blink {
     50% { opacity: 0; }
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
   }
 }
 
@@ -92,9 +97,11 @@
     scroll-behavior: smooth;
     /* Anchor links stop right below the sticky navbar */
     scroll-padding-top: var(--header-h);
+    overflow-x: clip;
   }
   body {
     @apply bg-surface font-sans text-body antialiased transition-colors duration-300;
+    overflow-x: clip;
   }
   h1,
   h2,

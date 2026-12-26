@@ -4,8 +4,9 @@ import { useEffect } from 'react'
  * Locks background page scrolling while a modal/lightbox is mounted,
  * compensating for the scrollbar width to prevent any layout shift.
  */
-export default function useBodyScrollLock() {
+export default function useBodyScrollLock(enabled = true) {
   useEffect(() => {
+    if (!enabled) return
     const html = document.documentElement
     const body = document.body
     const scrollbarWidth = window.innerWidth - html.clientWidth
@@ -29,5 +30,5 @@ export default function useBodyScrollLock() {
       body.style.paddingRight = prevBodyPaddingRight
       html.style.removeProperty('--scrollbar-comp')
     }
-  }, [])
+  }, [enabled])
 }

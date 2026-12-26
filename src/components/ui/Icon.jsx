@@ -31,6 +31,14 @@ import {
   ZoomIn,
   FileText,
   MessageSquare,
+  ArrowUp,
+  Copy,
+  Check,
+  Eye,
+  ChevronDown,
+  ChevronUp,
+  Home,
+  Sparkles,
 } from 'lucide-react'
 
 // Add more icons here if you want to use them in the data files.
@@ -67,6 +75,14 @@ const icons = {
   ZoomIn,
   FileText,
   MessageSquare,
+  ArrowUp,
+  Copy,
+  Check,
+  Eye,
+  ChevronDown,
+  ChevronUp,
+  Home,
+  Sparkles,
 }
 
 export default function Icon({ name, className = 'h-5 w-5', ...rest }) {
