@@ -68,21 +68,21 @@ export default function ProjectCard({ project, onOpen, featured = false }) {
           <ProjectVisual project={project} tall />
         </div>
 
-        <div className="flex flex-col gap-4 p-5 sm:p-7 lg:col-span-5">
+        <div className="flex flex-col gap-3 p-4 sm:gap-4 sm:p-7 lg:col-span-5">
           <div>
             <div className="flex flex-wrap items-center gap-1.5">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-sky-accent">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-sky-accent sm:text-xs">
                 <Editable value={type} />
               </p>
             </div>
             <h3 className="mt-1 text-xl font-bold leading-snug text-ink sm:text-2xl">
               <Editable value={title} />
             </h3>
-            <p className="mt-0.5 text-sm font-medium text-brand">
+            <p className="mt-0.5 text-xs font-medium text-brand sm:text-sm">
               <Editable value={subtitle} />
             </p>
             {categories.length > 0 && (
-              <ul className="mt-2.5 flex flex-wrap gap-1.5" aria-label="Project categories">
+              <ul className="mt-2 flex flex-wrap gap-1.5 sm:mt-2.5" aria-label="Project categories">
                 {categories.map((cat) => (
                   <li key={cat}>
                     <Badge tone="sky">{cat}</Badge>
@@ -92,18 +92,18 @@ export default function ProjectCard({ project, onOpen, featured = false }) {
             )}
           </div>
 
-          <p className="text-sm leading-relaxed text-body/95">
+          <p className="text-[13px] leading-relaxed text-body/95 sm:text-sm">
             <Editable value={summary} />
           </p>
 
-          <dl className="grid grid-cols-1 gap-2.5 rounded-xl bg-ice/90 p-3 text-xs ring-1 ring-line/70 sm:grid-cols-2 sm:gap-3">
-            <div>
+          <dl className="grid grid-cols-2 gap-2.5 rounded-xl bg-ice/90 p-2.5 text-xs ring-1 ring-line/70 sm:gap-3 sm:p-3">
+            <div className="min-w-0">
               <dt className="font-semibold text-ink">Role</dt>
               <dd className="mt-0.5 text-body">
                 <Editable value={role} />
               </dd>
             </div>
-            <div>
+            <div className="min-w-0">
               <dt className="font-semibold text-ink">Duration</dt>
               <dd className="mt-0.5 text-body">
                 <Editable value={dates} />
@@ -126,7 +126,7 @@ export default function ProjectCard({ project, onOpen, featured = false }) {
             </ul>
           )}
 
-          <div className="mt-auto flex flex-wrap gap-2 pt-2">
+          <div className="mt-auto flex flex-wrap gap-2 pt-1.5 sm:pt-2">
             <Button
               variant="primary"
               size="sm"

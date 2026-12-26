@@ -119,6 +119,17 @@
   }
 }
 
+/* Smooth horizontal scroll without visible scrollbar for mobile filter strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 /* Tactile button press: smooth scale-down on click, spring bounce-back on release */
 .btn-press {
   transition:
